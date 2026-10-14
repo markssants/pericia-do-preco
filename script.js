@@ -148,7 +148,7 @@ function setupSocialProofToasts() {
     { avatar: "👨🏽", msg: "<strong>Lucas F.</strong> de Belo Horizonte acabou de entrar" },
     { avatar: "👱🏼‍♀️", msg: "<strong>Beatriz M.</strong> de Curitiba pegou um cupom de 50%" },
     { avatar: "🧔🏻", msg: "<strong>Rodrigo P.</strong> do Rio de Janeiro acabou de entrar" },
-    { avatar: "🔥", msg: "<strong>Bug de preço Shopee</strong> enviado no grupo agora" },
+    { avatar: "🔥", msg: "<strong>Bug de preço Mercado Livre</strong> enviado no grupo agora" },
     { avatar: "👩🏽", msg: "<strong>Camila R.</strong> de Fortaleza acabou de entrar" },
     { avatar: "⚡", msg: "<strong>Restam poucas vagas</strong> gratuitas no Grupo VIP 08" }
   ];
