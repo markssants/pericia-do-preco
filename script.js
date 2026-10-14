@@ -73,21 +73,53 @@ function setupStickyCTA() {
 }
 
 /**
- * Contador sutil de membros ativos para gerar prova social autêntica
- * Inicia em 888 (Número sagrado da riqueza, abundância e prosperidade contínua)
+ * Contador sutil de membros ativos para gerar prova social autêntica.
+ * Gera valores aleatórios realistas a cada acesso da pessoa ao site,
+ * atualizando dinamicamente o número exato, o badge de avatares (+880) e a porcentagem de vagas.
  */
 function setupLiveCounters() {
   const counterEl = document.getElementById("live-member-counter");
+  const avatarExtraEl = document.getElementById("avatar-extra-count");
+  const capacityBarEl = document.getElementById("capacity-bar-fill");
+  const capacityTextEl = document.getElementById("capacity-status-text");
+
   if (!counterEl) return;
 
-  let currentCount = 888;
+  // Sorteia um número de membros realista entre 872 e 926 (ex: 889, 878, 894, 915...)
+  const minMembers = 872;
+  const maxMembers = 926;
+  let currentCount = Math.floor(Math.random() * (maxMembers - minMembers + 1)) + minMembers;
 
-  // Ocasionalmente adiciona um novo membro após 25 a 50 segundos
+  function renderValues(count) {
+    // 1. Número exato no texto principal (ex: 889 pessoas)
+    counterEl.textContent = count.toLocaleString("pt-BR");
+
+    // 2. Avatar pill arredondado para a dezena (ex: +880 quando 889)
+    if (avatarExtraEl) {
+      const roundedTen = Math.floor(count / 10) * 10;
+      avatarExtraEl.textContent = `+${roundedTen}`;
+    }
+
+    // 3. Porcentagem em relação à capacidade máxima do grupo (1.024 pessoas no WhatsApp)
+    const percentage = Math.min(94, Math.max(84, Math.round((count / 1024) * 100)));
+
+    if (capacityBarEl) {
+      capacityBarEl.style.width = `${percentage}%`;
+    }
+    if (capacityTextEl) {
+      capacityTextEl.textContent = `${percentage}% das vagas preenchidas`;
+    }
+  }
+
+  // Renderiza imediatamente na entrada da página
+  renderValues(currentCount);
+
+  // Ocasionalmente adiciona um novo membro após 25 a 50 segundos para quem continua na página
   function scheduleNextIncrement() {
     const randomInterval = Math.floor(Math.random() * 25000) + 25000;
     setTimeout(() => {
       currentCount += Math.random() > 0.6 ? 2 : 1;
-      counterEl.textContent = currentCount.toLocaleString("pt-BR");
+      renderValues(currentCount);
       
       // Pequeno efeito de pulso
       counterEl.style.color = "#4ade80";
