@@ -88,7 +88,7 @@ function setupLiveCounters() {
   // Sorteia um número de membros realista entre 872 e 926 (ex: 889, 878, 894, 915...)
   const minMembers = 872;
   const maxMembers = 926;
-  let currentCount = Math.floor(Math.random() * (maxMembers - minMembers + 1)) + minMembers;
+  let currentCount = window.__initialMemberCount || (Math.floor(Math.random() * (maxMembers - minMembers + 1)) + minMembers);
 
   function renderValues(count) {
     // 1. Número exato no texto principal (ex: 889 pessoas)

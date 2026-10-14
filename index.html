@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./styles.css?v=3.1">
+  <link rel="stylesheet" href="./styles.css?v=5.0">
 </head>
 <body>
   <!-- Ambient Background Glow Effects -->
@@ -115,6 +115,32 @@
           <span class="status-spots" id="capacity-status-text">87% das vagas preenchidas</span>
         </div>
       </div>
+
+      <!-- Sorteio Instantâneo de Números Realistas a Cada Acesso (Zero Cache) -->
+      <script>
+        (function() {
+          try {
+            var minMembers = 868;
+            var maxMembers = 938;
+            var randomCount = Math.floor(Math.random() * (maxMembers - minMembers + 1)) + minMembers;
+            var roundedTen = Math.floor(randomCount / 10) * 10;
+            var percentage = Math.min(94, Math.max(84, Math.round((randomCount / 1024) * 100)));
+
+            var counterEl = document.getElementById("live-member-counter");
+            var avatarEl = document.getElementById("avatar-extra-count");
+            var barEl = document.getElementById("capacity-bar-fill");
+            var textEl = document.getElementById("capacity-status-text");
+
+            if (counterEl) counterEl.textContent = randomCount.toLocaleString("pt-BR");
+            if (avatarEl) avatarEl.textContent = "+" + roundedTen;
+            if (barEl) barEl.style.width = percentage + "%";
+            if (textEl) textEl.textContent = percentage + "% das vagas preenchidas";
+
+            // Salva na janela para o script.js continuar incrementando a partir dele
+            window.__initialMemberCount = randomCount;
+          } catch(e) {}
+        })();
+      </script>
 
       <!-- Primary Action CTA -->
       <div class="cta-action-area">
@@ -587,6 +613,6 @@
     </div>
   </div>
 
-  <script src="./script.js"></script>
+  <script src="./script.js?v=5.0"></script>
 </body>
 </html>
